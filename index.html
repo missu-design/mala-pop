@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#26130f">
+<title>MALA POP!｜麻辣夜市</title><link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="assets/shop/night-market.webp"><link rel="preload" as="image" href="assets/dishes/mala-bowl.webp">
+</head>
+<body class="outside">
+<div class="shop-environment" aria-hidden="true"></div><img class="topping-decoration" src="assets/shop/toppings.webp" alt="" aria-hidden="true">
+<section id="opening" aria-label="麻辣夜市へようこそ">
+ <div class="opening-shade"></div><div class="opening-sign"><p class="night-label">A LITTLE SPICE. A HAPPY NIGHT.</p><h1 class="neon-title"><span>MALA</span> <em>POP!</em></h1><p class="neon-subtitle">麻辣夜市</p><span class="sign-rule"></span></div>
+ <div class="opening-steam" aria-hidden="true"><i></i><i></i><i></i></div>
+ <div class="open-invitation"><button id="enter-shop">OPEN！ <span>→</span></button><p>注文の具材をタップ → 自動で調理</p></div>
+ <button id="title-market" type="button">🛒 MALA MARKET</button><button id="open-settings" type="button">⚙️ 設定</button><small class="opening-caption">HOT SOUP · WARM LIGHTS · GOOD COMPANY</small>
+</section>
+<div id="entrance-steam" aria-hidden="true"></div><button id="skip-entrance" hidden>タップで入店演出をスキップ</button>
+<div id="game" hidden>
+<header><div class="brand"><h1>MALA <em>POP!</em></h1><p>麻辣夜市 <span id="city-name"></span></p></div><nav><button id="collection" class="outline">図鑑</button><button id="sound" class="outline" aria-pressed="true" aria-label="音のオン・オフ">♪ ON</button></nav></header>
+<main>
+ <section class="stats" aria-label="営業の記録"><div class="shift-clock" aria-label="営業の残り時間"><span aria-hidden="true">⏱</span><b id="business-time">90s</b></div><div class="shift-track" aria-hidden="true"><i id="business-gauge"></i></div><div><small>SCORE</small><b id="score">0</b></div><div><small>COINS</small><b id="coins">0</b></div><div><small>BEST</small><b id="best">0</b></div><div><small>COMBO</small><b id="combo">—</b></div></section>
+ <div class="game-grid"><section class="counter">
+  <div id="city-progress" aria-label="店舗進捗"></div><div class="guest-reaction-row"><div id="guest-bubble" role="status" aria-live="polite" hidden></div></div><div class="customer-scene"><div id="queue" aria-label="待っているお客さん"></div><div id="avatar" aria-label="今のお客さん"></div>
+   <div class="order" id="customer-target"><div class="order-top"><span id="customer"></span><span id="time" title="このお客さんの待ち時間"></span></div><div class="timer"><i id="timer"></i></div><small id="order-caption">この具材、お願いします！</small><h2 id="request" class="sr-only">お客さんの注文</h2><div id="order-items"></div><div id="order-spice"></div></div>
+  </div>
+  <div class="bowl-area"><div id="fever">MALA FEVER! <small>SCORE & COINS ×2</small></div><div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>
+   <div id="bowl" role="button" tabindex="0" aria-label="完成した器は自動でお客さんへ。上へスワイプ、またはEnterでも渡せます"><img class="bowl-base" src="assets/dishes/mala-bowl.webp" alt="ラー油がきらめく熱々の麻辣湯" draggable="false"><div class="kitchen-pot" aria-hidden="true"></div><div class="kitchen-mesh" aria-hidden="true"></div><div class="glass-back" aria-hidden="true"></div><div class="soup-surface"><div id="bowl-items"></div><div class="surface-glints" aria-hidden="true"></div><div id="ripples" aria-hidden="true"></div><div class="bubbles" aria-hidden="true"></div></div><div class="kitchen-mesh-front" aria-hidden="true"></div><div class="kitchen-water" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="kitchen-pot-front" aria-hidden="true"></div><div class="glass-front" aria-hidden="true"></div></div>
+   <div id="feedback" role="status" aria-live="polite"></div><div id="flavor"></div>
+  </div>
+ </section>
+ <section class="finishing-area" aria-label="仕上げ操作">
+  <h2 class="finishing-title">仕上げ操作</h2>
+ <div class="finishing"><div class="spice" aria-label="辛さを変更"><span>辛さ</span><button data-spice="1" aria-pressed="false"><b>1</b> 普通</button><button data-spice="2" aria-pressed="false"><b>2</b> 中辛</button><button data-spice="3" aria-pressed="false"><b>3</b> 激辛</button></div><button id="service" class="service" hidden></button></div><p class="hint" id="hint"></p>
+ </section>
+ <section class="pantry"><p id="last-ten-warning" role="status" hidden>⏰ あと10秒！急いで！</p><div class="section-title"><h2 id="pantry-title">好きな具材を、ポン！</h2><span id="shelf-count"></span></div><div id="ingredients" aria-label="今夜の食材トレー"></div></section></div>
+</main><footer>熱々の一杯で、夜を彩る。</footer>
+</div>
+<dialog id="settings-dialog" aria-labelledby="settings-title"><h2 id="settings-title">⚙️ 設定</h2><p>保存した進行状況は、このブラウザに残ります。</p><button id="close-settings" class="outline" type="button">閉じる</button><div class="reset-section"><button id="request-reset" class="outline" type="button">最初から遊ぶ</button></div></dialog>
+<dialog id="reset-dialog" aria-labelledby="reset-title"><h2 id="reset-title">最初から遊びますか？</h2><p>獲得した食材・コイン・スコア・店舗の進行状況がすべて消えます。</p><p><strong>この操作は取り消せません。</strong></p><p id="reset-error" role="status"></p><div class="reset-actions"><button id="cancel-reset" class="outline" type="button" autofocus>キャンセル</button><button id="confirm-reset" class="reset-warning" type="button">リセットする</button></div></dialog>
+<dialog id="news-dialog" aria-labelledby="news-title"><small>📣 MALA NEWS!</small><p id="news-step"></p><h2 id="news-title"></h2><p id="news-body">あなたのお店が、街で愛される一軒に。</p><p id="news-save-message" role="status"></p><button id="news-next" class="primary" type="button">次へ →</button></dialog>
+<div id="celebration" aria-hidden="true"></div><div id="effects" aria-hidden="true"></div>
+<dialog id="shelf-dialog"><small>YOUR INGREDIENT SHELF</small><h2>次の営業の棚を入れ替える</h2><p>解放済み食材から最大18種類を選択。入れ替えはいつでも任意です。</p><div id="shelf-grid" class="catalog-grid"></div><p id="shelf-status" role="status"></p><button id="open-shop" class="primary">この棚で、もう一度！</button><button id="cancel-shelf" class="outline">元の棚で、もう一度</button></dialog>
+<dialog id="catalog" aria-labelledby="catalog-title"><small>THE DELICIOUS COLLECTION</small><h2 id="catalog-title">食材図鑑 <span id="catalog-count"></span></h2><div id="catalog-list"><p>営業成功で、新しい食材を1種類GET！</p><div class="catalog-filters"><label>地域<select id="catalog-region"><option value="">すべて</option><option value="common">全国共通</option><option value="tokyo">東京</option><option value="osaka">大阪</option><option value="fukuoka">福岡</option></select></label><label>分類<select id="catalog-category"><option value="">すべて</option></select></label><label>解放状態<select id="catalog-status"><option value="">すべて</option><option value="owned">解放済み</option><option value="locked">未解放</option></select></label></div><p id="catalog-matches" role="status" aria-live="polite"></p><div id="catalog-grid" class="catalog-grid"></div><p id="catalog-empty" hidden>この条件の食材は、まだありません。</p></div><section id="catalog-detail" aria-labelledby="catalog-detail-title" hidden><div id="catalog-detail-content"></div><button id="catalog-back" class="outline">一覧に戻る</button></section><button id="close-catalog" class="primary">夜市に戻る</button></dialog>
+<dialog id="results"><div class="result-sprinkles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><small>THANK YOU FOR TONIGHT</small><h2>本日の営業終了！</h2><div id="new-ingredient"></div><h3 class="results-heading">今夜の営業実績！</h3><div id="result-stats"></div><p id="record"></p><p id="score-note"></p><div id="city-clear" hidden>✨ 東京店クリア！<br><small>大阪への出店が可能に！</small></div><p id="shift-status"></p><p id="result-progress"></p><section id="mala-news" hidden><strong>🌶️ MALA NEWS</strong><div id="news-lines"></div></section><div class="result-actions"><button id="restart" class="primary">🌶️ もう一杯つくる！</button><div class="result-cities"><button id="visit-osaka" class="primary" hidden>🐙 大阪店へ行く！</button><button id="visit-fukuoka" class="primary" hidden>福岡店へ行く！</button><button id="visit-tokyo" class="outline" hidden>東京店へ戻る</button></div><div class="result-tools"><button id="result-market" class="outline">🛒 MALA MARKET</button><button id="result-settings" class="outline">⚙️ 設定</button><button id="edit-shelf" class="outline">棚を入れ替える</button></div></div></dialog>
+<dialog id="market-dialog"><h2>🛒 MALA MARKET</h2><p id="market-bank"></p><p id="market-status" role="status"></p><div id="market-grid" class="catalog-grid"></div><button id="market-close" class="primary">戻る</button></dialog>
+<dialog id="buy-dialog"><h2>この食材をGETする？</h2><div id="buy-preview"></div><p id="buy-price"></p><button id="buy-cancel" class="outline">キャンセル</button><button id="buy-confirm" class="primary">購入する</button></dialog>
+<dialog id="world-preview" aria-labelledby="japan-clear-title"><div class="result-sprinkles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><h2 id="japan-clear-title">日本編クリア！</h2><p class="japan-clear-message">東京・大阪・福岡を制覇！</p><p>大繁盛！ MALA POP!が人気店になった！</p><h3>✨ まだまだお楽しみは続く！ ✨</h3><p>ご当地名物メニューが新登場！</p><p>東京・大阪・福岡で営業を続けて、特別な食材を集めよう！</p><button id="world-close" class="primary">日本の夜市で、もう一杯！</button></dialog>
+<script src="assets/manifest.js"></script><script src="ingredients.js"></script><script src="cities.js"></script><script src="customers.js"></script><script src="script.js"></script><script src="japan.js"></script>
+</body></html>

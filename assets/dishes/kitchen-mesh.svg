@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300">
+<defs><pattern id="mesh" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 0H7 M0 0V7" fill="none" stroke="#dbe1de" stroke-width=".8"/><path d="M1 1H7 M1 1V7" stroke="#394e54" stroke-width=".6" opacity=".65"/></pattern><linearGradient id="metal"><stop stop-color="#506166"/><stop offset=".4" stop-color="#e9f0ed"/><stop offset="1" stop-color="#576970"/></linearGradient></defs><g transform="translate(-264 0) scale(2.2 1)">
+<path d="M170 73 L173 187 Q176 206 220 206 Q264 206 267 187 L270 73" fill="url(#mesh)" stroke="url(#metal)" stroke-width="4"/>
+<ellipse cx="220" cy="74" rx="50" ry="17" fill="#576f7133" stroke="#e0e9e4" stroke-width="4"/>
+<ellipse cx="220" cy="74" rx="46" ry="14" fill="none" stroke="#63777b" stroke-width="2"/>
+<path d="M266 75 Q281 61 278 37 L278 12 Q278 6 284 6 L321 6 Q330 6 330 14 L330 32" fill="none" stroke="#e9eeeb" stroke-width="7"/>
+<path d="M278 15H320" stroke="#34474c" stroke-width="8" stroke-linecap="round"/>
+<ellipse cx="220" cy="194" rx="46" ry="12" fill="none" stroke="#aab9b9" stroke-width="3"/>
+</g></svg>
