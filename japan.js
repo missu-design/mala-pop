@@ -21,15 +21,50 @@ function requestBuy(id){const x=items.find(x=>x.id===id);if(!x||!marketAllowed(x
 function confirmBuy(){
  if(!buyId||!$('#buy-dialog').open)return;const id=buyId,x=items.find(x=>x.id===id);buyId=null;
  if(!['outside','finished'].includes(state.phase)||!x||!marketAllowed(x)){return;}
- let current;try{current=JSON.parse(localStorage.getItem('mala-pop-v2'))||saved;}catch{current=saved;}
+ let current;try{current=JSON.parse(localStorage.getItem(previewProgressKey))||saved;}catch{current=saved;}
  const owned=[...new Set([...saved.unlocked,...migrateFoodIds(current.unlocked)])];
  if(owned.includes(id)){$('#buy-dialog').close();saved={...saved,unlocked:owned,bank:safeRecord(current.bank)};items.forEach(item=>item.unlocked=owned.includes(item.id));renderMarket();return;}
  const bank=safeRecord(current.bank);if(bank<priceFor(x)){$('#market-status').textContent='コインが足りません';$('#buy-dialog').close();return;}
  const draft={...saved,unlocked:[...owned,id],bank:bank-priceFor(x)};
- try{localStorage.setItem('mala-pop-v2',JSON.stringify(draft));}catch{$('#market-status').textContent='保存できないため購入を中止しました。';$('#buy-dialog').close();return;}
+ try{localStorage.setItem(previewProgressKey,JSON.stringify(draft));}catch{$('#market-status').textContent='保存できないため購入を中止しました。';$('#buy-dialog').close();return;}
  saved={...saved,...draft};items.forEach(item=>item.unlocked=saved.unlocked.includes(item.id));stockNewIngredients([x]);saved.shelves[saved.city]=[...saved.shelf];persist();$('#buy-dialog').close();$('#market-status').textContent=`${x.name} GET！`;tone('coin');renderMarket();
 }
-function updateJapanResult(){updateCityProgress();$('#visit-fukuoka').hidden=!saved.fukuokaUnlocked||saved.city==='fukuoka';$('#visit-osaka').hidden=!saved.osakaUnlocked||saved.city==='osaka';$('#visit-osaka').textContent=saved.city==='fukuoka'?'大阪店へ戻る':'🐙 大阪店へ行く！';$('#visit-tokyo').hidden=saved.city==='tokyo';if(saved.japanCleared&&!saved.worldPreviewSeen){later(()=>{if($('#results').open)$('#world-preview').showModal();},0);}}
+const nextCityButtons=['osaka','fukuoka'].map(city=>{
+ const button=$('#visit-'+city),home=document.createComment('result city button');
+ button.before(home);
+ return {city,button,home};
+});
+function highlightNextCity(){
+ const next={tokyo:'osaka',osaka:'fukuoka'}[saved.city];
+ for(const {city,button,home} of nextCityButtons){
+  const highlight=city===next&&!button.hidden&&!saved.reachedCities.includes(city);
+  button.classList.toggle('next-stage-button',highlight);
+  if(highlight){
+   button.textContent=`次の舞台へ　${citySettings[city].name}を開店！ →`;
+   $('#restart').before(button);
+  }else{
+   if(city==='fukuoka')button.textContent='福岡店へ行く！';
+   home.after(button);
+  }
+ }
+}
+function updateJapanResult(){updateCityProgress();$('#visit-fukuoka').hidden=!saved.fukuokaUnlocked||saved.city==='fukuoka';$('#visit-osaka').hidden=!saved.osakaUnlocked||saved.city==='osaka';$('#visit-osaka').textContent=saved.city==='fukuoka'?'大阪店へ戻る':'🐙 大阪店へ行く！';$('#visit-tokyo').hidden=saved.city==='tokyo';if(finalTrial)highlightNextCity();if(saved.japanCleared&&!saved.worldPreviewSeen){later(()=>{const clear=$('#world-preview');if($('#results').open&&!clear.open&&!saved.worldPreviewSeen){clear.showModal();if(finalTrial)tone('fever');showJapanClearFestival();}},0);}}
+function showJapanClearFestival(){
+ if(!previewPolish||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const layer=$('#world-preview .result-sprinkles');
+ layer.replaceChildren();
+ const count=finalTrial?100:72;
+ for(let i=0;i<count;i++){
+  const piece=document.createElement('i');
+  piece.style.setProperty('--party-x',`${(i*37)%100}%`);
+  piece.style.setProperty('--party-drift',`${(i%9-4)*22}px`);
+  piece.style.setProperty('--party-spin',`${(i%7+2)*95}deg`);
+  piece.style.setProperty('--party-delay',`${(i%18)*(finalTrial?.08:.10)}s`);
+  piece.style.setProperty('--party-duration',`${1.8+(i%6)*.18}s`);
+  if(i%5===0)piece.className='festival-star';
+  layer.append(piece);
+ }
+}
 $('#title-market').addEventListener('click',()=>openMarket('title'));$('#result-market').addEventListener('click',()=>openMarket('result'));$('#result-settings').addEventListener('click',()=>openSettings('result'));
 $('#market-grid').addEventListener('click',e=>{const b=e.target.closest('[data-buy]');if(b&&!b.disabled)requestBuy(b.dataset.buy)});
 $('#buy-confirm').addEventListener('click',confirmBuy);$('#buy-cancel').addEventListener('click',()=>{$('#buy-dialog').close();buyId=null});$('#market-close').addEventListener('click',()=>{$('#market-dialog').close();restoreOrigin(marketOrigin)});
@@ -38,3 +73,4 @@ function closeJapanClear(){if(!$('#world-preview').open)return;saved.worldPrevie
 $('#visit-fukuoka').addEventListener('click',()=>visitCity('fukuoka'));$('#world-close').addEventListener('click',closeJapanClear);
 $('#world-preview').addEventListener('cancel',e=>{e.preventDefault();closeJapanClear();});
 $('#settings-dialog').addEventListener('cancel',e=>{e.preventDefault();closeSettings()});$('#reset-dialog').addEventListener('cancel',e=>{e.preventDefault();cancelReset()});$('#market-dialog').addEventListener('cancel',e=>{e.preventDefault();$('#market-dialog').close();restoreOrigin(marketOrigin)});
+
